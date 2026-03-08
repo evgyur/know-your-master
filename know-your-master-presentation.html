@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>des5 — know-your-master</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg2: #0d1324;
+      --card: rgba(17, 24, 39, 0.72);
+      --card-strong: rgba(11, 18, 32, 0.88);
+      --line: rgba(148, 163, 184, 0.22);
+      --text: #e6edf8;
+      --muted: #9fb0c9;
+      --brand: #6ee7ff;
+      --brand2: #8b5cf6;
+      --good: #34d399;
+      --warn: #f59e0b;
+      --bad: #f87171;
+      --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.55;
+      background:
+        radial-gradient(1200px 700px at -15% -20%, rgba(110, 231, 255, .16), transparent 55%),
+        radial-gradient(900px 600px at 110% -10%, rgba(139, 92, 246, .14), transparent 52%),
+        linear-gradient(140deg, var(--bg), var(--bg2));
+      padding: 24px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(130deg, rgba(23, 34, 57, .92), rgba(15, 23, 42, .84));
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(120deg, rgba(110,231,255,.25), rgba(139,92,246,.2), transparent 60%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .chip {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--brand), #7dd3fc);
+      color: #001018;
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(34px, 5.4vw, 54px);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+    }
+    .lead { font-size: 18px; color: #c5d2e8; max-width: 900px; }
+
+    .grid { display: grid; gap: 14px; }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .card strong { color: #fff; }
+    .kpi {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin: 6px 0;
+    }
+    .muted { color: var(--muted); }
+    .section-title {
+      margin: 26px 2px 12px;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .legend span {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #c3d0e4;
+      background: rgba(15, 23, 42, .55);
+    }
+
+    .flow { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--card-strong); }
+
+    .checklist li { margin: 8px 0; }
+    .checklist li::marker { color: var(--brand); }
+
+    .timeline {
+      position: relative;
+      margin-left: 8px;
+      padding-left: 20px;
+      border-left: 2px dashed rgba(148,163,184,.36);
+    }
+    .time-block { margin-bottom: 14px; }
+    .time { font-size: 12px; color: var(--brand); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+
+    .risk-good { border-color: rgba(52,211,153,.35); }
+    .risk-warn { border-color: rgba(245,158,11,.35); }
+    .risk-bad { border-color: rgba(248,113,113,.35); }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      color: #8ea2c0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .g3, .g2 { grid-template-columns: 1fr; }
+      body { padding: 16px; }
+      .hero { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <span class="chip">Human20 Design System · des5</span>
+      <h1>know-your-master</h1>
+      <p class="lead">Персонализированный operating layer для OpenClaw: из «просто ассистента» в режим точной операционки — с owner, маршрутами, rollback и KPI-эффектом на горизонте 14–30 дней.</p>
+      <div class="legend">
+        <span>24-question interview</span>
+        <span>5 output artifacts</span>
+        <span>alerts-only mode</span>
+        <span>90-minute launch</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">A. Проблема → Решение → Эффект</h2>
+    <div class="grid g3">
+      <article class="card risk-bad">
+        <strong>Проблема</strong>
+        <p class="muted">Шумные апдейты, размытые автоматизации, потери контекста между чатами и задачами. Ассистент «пишет много», но слабо влияет на решение.</p>
+      </article>
+      <article class="card risk-warn">
+        <strong>Решение</strong>
+        <p class="muted">Структурированное интервью + playbook + 7 целевых автоматизаций с жёстким контрактом: trigger/action/destination/failure/rollback.</p>
+      </article>
+      <article class="card risk-good">
+        <strong>Эффект</strong>
+        <p class="muted">Меньше рутины и дублей, быстрее реакция на инциденты, выше доля действий, которые реально закрывают операционные риски.</p>
+      </article>
+    </div>
+
+    <h2 class="section-title">B. Инфографика процесса (workflow)</h2>
+    <article class="card">
+      <svg class="flow" viewBox="0 0 1080 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workflow infographic">
+        <defs>
+          <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6ee7ff"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <rect x="18" y="58" width="184" height="98" rx="14" fill="#0f172a" stroke="#334155"/>
+        <text x="34" y="92" fill="#f8fafc" font-size="17" font-weight="700">1. Interview</text>
+        <text x="34" y="117" fill="#93a4bb" font-size="13">24 вопросы · 5 блоков</text>
+
+        <rect x="224" y="58" width="194" height="98" rx="14" fill="#0f172a" stroke="#334155"/>
+        <text x="240" y="92" fill="#f8fafc" font-size="17" font-weight="700">2. Risk/ROI Map</text>
+        <text x="240" y="117" fill="#93a4bb" font-size="13">что даёт эффект быстрее</text>
+
+        <rect x="442" y="58" width="210" height="98" rx="14" fill="#0f172a" stroke="#334155"/>
+        <text x="458" y="92" fill="#f8fafc" font-size="17" font-weight="700">3. Artifacts Build</text>
+        <text x="458" y="117" fill="#93a4bb" font-size="13">Profile/Playbook/7 авто</text>
+
+        <rect x="676" y="58" width="184" height="98" rx="14" fill="#0f172a" stroke="#334155"/>
+        <text x="692" y="92" fill="#f8fafc" font-size="17" font-weight="700">4. Validation</text>
+        <text x="692" y="117" fill="#93a4bb" font-size="13">owner + rollback</text>
+
+        <rect x="884" y="58" width="178" height="98" rx="14" fill="#0f172a" stroke="#334155"/>
+        <text x="900" y="92" fill="#f8fafc" font-size="17" font-weight="700">5. Day-1 Launch</text>
+        <text x="900" y="117" fill="#93a4bb" font-size="13">90m execution</text>
+
+        <line x1="202" y1="107" x2="224" y2="107" stroke="url(#glow)" stroke-width="4"/>
+        <line x1="418" y1="107" x2="442" y2="107" stroke="url(#glow)" stroke-width="4"/>
+        <line x1="652" y1="107" x2="676" y2="107" stroke="url(#glow)" stroke-width="4"/>
+        <line x1="860" y1="107" x2="884" y2="107" stroke="url(#glow)" stroke-width="4"/>
+
+        <text x="16" y="212" fill="#8ea2c0" font-size="13">Принцип: меньше текста → больше управляемых решений</text>
+      </svg>
+    </article>
+
+    <h2 class="section-title">C. Артефакты результата</h2>
+    <div class="grid g2">
+      <article class="card">
+        <strong>OPENCLAW_PROFILE.md</strong>
+        <ul class="checklist muted">
+          <li>роль и фокус владельца;</li>
+          <li>критичные ограничения и запреты;</li>
+          <li>метрики победы на 14/30 дней.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <strong>OPENCLAW_PLAYBOOK.md</strong>
+        <ul class="checklist muted">
+          <li>ритм «утро/день/вечер»;</li>
+          <li>incident flow и cron hygiene;</li>
+          <li>правила доставки и формата апдейтов.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <strong>OPENCLAW_FIRST_7_AUTOMATIONS.md</strong>
+        <ul class="checklist muted">
+          <li>trigger/action/destination;</li>
+          <li>failure signal;</li>
+          <li>rollback path + expected ROI.</li>
+        </ul>
+      </article>
+      <article class="card risk-warn">
+        <strong>OPENCLAW_ANTI_FUCKUP.md</strong>
+        <ul class="checklist muted">
+          <li>pre-flight перед config/prod/cron;</li>
+          <li>гейт перед публичной отправкой;</li>
+          <li>защита от «быстрых» поломок.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h2 class="section-title">D. KPI Dashboard (ожидаемый сдвиг)</h2>
+    <div class="grid g3">
+      <article class="card">
+        <div class="muted">Шум в чате владельца</div>
+        <div class="kpi" style="color:var(--good)">−45%</div>
+        <div class="muted">за счёт alerts-only режима и dedupe</div>
+      </article>
+      <article class="card">
+        <div class="muted">Время реакции на инцидент</div>
+        <div class="kpi" style="color:var(--brand)">×2.0</div>
+        <div class="muted">быстрее через приоритетные сигналы</div>
+      </article>
+      <article class="card">
+        <div class="muted">Ручная рутина / неделя</div>
+        <div class="kpi" style="color:#c4b5fd">−5…8ч</div>
+        <div class="muted">после запуска первых 7 автоматизаций</div>
+      </article>
+    </div>
+
+    <h2 class="section-title">E. 90-minute launch (roadmap)</h2>
+    <article class="card">
+      <div class="timeline">
+        <div class="time-block">
+          <div class="time">0–15 min</div>
+          <div>Фиксация контекста и risk profile. Настройка «тишина в норме, сигнал только при риске».</div>
+        </div>
+        <div class="time-block">
+          <div class="time">15–45 min</div>
+          <div>Запуск 2 high-ROI автоматизаций: quiet health-check + дедлайн-алерты.</div>
+        </div>
+        <div class="time-block">
+          <div class="time">45–75 min</div>
+          <div>Guardrail слой: dedupe, fallback, rollback команды, проверка маршрутизации.</div>
+        </div>
+        <div class="time-block">
+          <div class="time">75–90 min</div>
+          <div>Smoke-test, drill rollback, checkpoint на 24 часа с измеримым критерием.</div>
+        </div>
+      </div>
+    </article>
+
+    <h2 class="section-title">F. Risk Matrix</h2>
+    <div class="grid g2">
+      <article class="card risk-bad">
+        <strong>Критичные anti-patterns</strong>
+        <ul class="checklist muted">
+          <li>автоматизация без owner/rollback;</li>
+          <li>публикации не в тот канал;</li>
+          <li>спам «всё ок» вместо полезных сигналов;</li>
+          <li>сложность выше, чем ценность.</li>
+        </ul>
+      </article>
+      <article class="card risk-good">
+        <strong>Что фиксирует know-your-master</strong>
+        <ul class="checklist muted">
+          <li>контракт на каждый артефакт;</li>
+          <li>операционный фокус на 14–30 дней;</li>
+          <li>проверяемый ROI и checkpoint;</li>
+          <li>чёткие правила коммуникации ассистента.</li>
+        </ul>
+      </article>
+    </div>
+
+    <section class="hero" style="margin-top: 14px;">
+      <h1 style="font-size:30px; margin-top:0;">Bottom line</h1>
+      <p class="lead" style="font-size:17px;">Это не «ещё один красивый markdown». Это операционная настройка OpenClaw под владельца: меньше хаоса, выше предсказуемость, быстрее цикл «решение → действие → результат».</p>
+    </section>
+
+    <div class="footer">des5 · human20-style block presentation (non-slide, infographic-first)</div>
+  </div>
+</body>
+</html>
